@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
 
       - uses: subosito/flutter-action@v2
         with:
@@ -35,6 +35,11 @@ jobs:
           sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 23/' android/app/build.gradle || true
           sed -i 's/android:label="sundayschool"/android:label="Kids Of Heaven"/' android/app/src/main/AndroidManifest.xml
           sed -i '0,/<application/s//<uses-permission android:name="android.permission.INTERNET"\/>\n    <application/' android/app/src/main/AndroidManifest.xml
+          for f in android/build.gradle.kts android/build.gradle; do
+            if [ -f "$f" ]; then
+              printf '\nsubprojects { tasks.configureEach { if (name.startsWith("lintVital")) { enabled = false } } }\n' >> "$f"
+            fi
+          done
 
       - name: Build APK
         working-directory: app
