@@ -1,0 +1,19 @@
+name: sundayschool
+description: Kids Of Heaven attendance app
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  firebase_core: any
+  firebase_auth: any
+  cloud_firestore: any
+  mobile_scanner: any
+  qr_flutter: any
+
+flutter:
+  uses-material-design: true
